@@ -14,6 +14,7 @@ export class Detalle implements OnInit {
   post: Post | null =  null;
   editando = false;
   mensaje = '';
+  error = '';
 
   constructor(
     private route: ActivatedRoute,
@@ -24,9 +25,15 @@ export class Detalle implements OnInit {
 
     ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
-    this.postService.getById(id).subscribe((data) => {
-      this.post = data;
-      this.cdr.detectChanges();
+    this.postService.getById(id).subscribe({
+      next: (data) => {
+        this.post = data;
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.error = 'No se ha podido cargar el post.';
+        this.cdr.detectChanges();
+      },
     });
   }
 

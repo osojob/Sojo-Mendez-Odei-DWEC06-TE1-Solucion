@@ -1,7 +1,18 @@
 <h2>Lista de posts</h2>
 
+@if (error) {
+    <p style="color:red">{{ error }}</p>
+}
+
+<input
+    type="text"
+    placeholder="Buscar por título..."
+    #buscador
+    (input)="filtro = buscador.value"
+/>
+
 <ul>
-    @for (post of posts; track post.id) {
+    @for (post of postsFiltrados(); track post.id) {
         <li>
             <a [routerLink]="['/posts', post.id]">
                 <strong>{{ post.id }}</strong> - {{ post.title }}

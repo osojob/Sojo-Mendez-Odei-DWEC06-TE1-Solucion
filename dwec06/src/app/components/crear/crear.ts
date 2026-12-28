@@ -16,11 +16,25 @@ export class Crear {
     private cdr: ChangeDetectorRef
   ) {}
 
+  actualizarTitulo(evento: Event): void {
+    const input = evento.target as HTMLInputElement;
+    this.nuevoPost.title = input.value;
+    this.cdr.detectChanges();
+  }
+
+  actualizarBody(evento: Event): void {
+    const textarea = evento.target as HTMLTextAreaElement;
+    this.nuevoPost.body = textarea.value;
+    this.cdr.detectChanges();
+  }
+
   crear(): void {
+    if (!this.nuevoPost.title || !this.nuevoPost.body) return;
+
     this.postService.create(this.nuevoPost).subscribe((data) => {
       this.mensaje = `Post creado con id ${data.id}`;
       this.nuevoPost = { userId: 1, id: 0, title: '', body: '' };
-      this.cdr.detectChanges();
-    });
+      this.cdr.detectChanges()
+    })
   }
 }

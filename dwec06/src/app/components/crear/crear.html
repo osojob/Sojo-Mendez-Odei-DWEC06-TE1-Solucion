@@ -1,17 +1,28 @@
-<h2></h2>
+<h2>Crear post</h2>
 
-<form (ngSubmit)="crear()">
+<form (ngSubmit)="crear()" #formCrear="ngForm">
     <label>
         Título:
-        <input type="text" name="title" [(ngModel)]="nuevoPost.title" required />
+        <input 
+        type="text" 
+        name="title"
+        [value]="nuevoPost.title"
+        (input)="actualizarTitulo($event)"
+        required
+        />
     </label>
 
     <label>
         Body:
-        <textarea name="body" [(ngModel)]="nuevoPost.body" required></textarea>
+        <textarea
+        name="body"
+        [value]="nuevoPost.body"
+        (input)="actualizarBody($event)"
+        required
+        ></textarea>
     </label>
 
-    <button type="submit">Crear</button>
+    <button type="submit" [disabled]="!nuevoPost.title || !nuevoPost.body">Crear</button>
 </form>
 
 <p>{{ mensaje }}</p>

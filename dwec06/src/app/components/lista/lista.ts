@@ -10,6 +10,8 @@ import { Post } from '../../models/post.model';
 })
 export class Lista implements OnInit {
   posts: Post[] = [];
+  filtro = '';
+  error = '';
 
   constructor(
     private postService: PostService,
@@ -17,9 +19,20 @@ export class Lista implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.postService.getAll().subscribe((data) => {
-      this.posts = data;
-      this.cdr.detectChanges();
+    this.postService.getAll().subscribe({
+      next: (data) => {
+        this.posts = data;
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.error = 'No se han podido cargar los posts. Inténtalo más tarde.';
+        this.cdr.detectChanges();
+      },
     });
+  }
+
+  postsFiltrados(): Post[] {
+    const texto = this.filtro.toLowerCase();
+    return this.posts.filter((p) => p.title.toLowerCase().includes(texto));
   }
 }
