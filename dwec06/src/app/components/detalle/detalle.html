@@ -1,1 +1,27 @@
-<p>detalle works!</p>
+<h2>Detalle del post</h2>
+
+@if (post) {
+    @if (!editando) {
+        <p><strong>ID:</strong> {{ post.id }} </p>
+        <p><strong>User ID:</strong> {{ post.userId }} </p>
+        <p><strong>Título:</strong> {{ post.title }} </p>
+        <p><strong>Body:</strong> {{ post.body }} </p>
+        <button (click)="activarEdicion()">Editar</button>
+        <button (click)="eliminar()">Eliminar</button>
+    } @else {
+        <label>
+            Título:
+            <input type="text" [(ngModel)]="post.title" name="title" />
+        </label>
+        <label>
+            Body:
+            <textarea [(ngModel)]="post.body" name="body"></textarea>
+        </label>
+        <button (click)="guardar()">Guardar</button>
+        <button (click)="editando = false">Cancelar</button>
+    }
+} @else {
+    <p>Cargando...</p>
+}
+
+<p>{{ mensaje }}</p>

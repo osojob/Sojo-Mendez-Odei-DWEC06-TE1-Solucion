@@ -1,1 +1,17 @@
-<p>crear works!</p>
+<h2></h2>
+
+<form (ngSubmit)="crear()">
+    <label>
+        Título:
+        <input type="text" name="title" [(ngModel)]="nuevoPost.title" required />
+    </label>
+
+    <label>
+        Body:
+        <textarea name="body" [(ngModel)]="nuevoPost.body" required></textarea>
+    </label>
+
+    <button type="submit">Crear</button>
+</form>
+
+<p>{{ mensaje }}</p>

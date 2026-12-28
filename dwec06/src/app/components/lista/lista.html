@@ -1,1 +1,11 @@
-<p>lista works!</p>
+<h2>Lista de posts</h2>
+
+<ul>
+    @for (post of posts; track post.id) {
+        <li>
+            <a [routerLink]="['/posts', post.id]">
+                <strong>{{ post.id }}</strong> - {{ post.title }}
+            </a>
+        </li>
+    }
+</ul>
